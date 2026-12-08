@@ -1,0 +1,9 @@
+services:
+  notebook:
+    build: .
+    container_name: python-notebook
+    ports:
+      - "127.0.0.1:8889:8888" #shares files between docker and pc, making them persistent
+    volumes:
+      - ./workspace:/workspace #bidirectional file sharing
+    restart: unless-stopped
